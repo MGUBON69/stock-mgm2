@@ -7,48 +7,69 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Kanit', sans-serif; background-color: #09090b; color: #fafafa; }
-        .logo-font { font-family: 'Rajdhani', 'Kanit', sans-serif; }
-        .glass-card { background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glass-card:hover { border-color: rgba(220, 38, 38, 0.35); }
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f4f6f9;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .num-font {
+            font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+        }
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .bento-card-interactive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            border-color: #cbd5e1;
+        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
-<body class="min-h-screen pb-10">
+<body class="min-h-screen pb-12">
 
-    <!-- ========== HEADER ========== -->
-    <header class="bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <div class="flex items-center space-x-4">
-                <!-- ✅ โลโก้ MG แบบ SVG (octagon) — ถ้ามีไฟล์รูปจริงให้เปลี่ยนเป็น:
-                     <img src="m2-logo.png" alt="M2 Motorsport" class="h-14 w-14 object-contain"> -->
-                <svg viewBox="0 0 120 120" class="h-14 w-14 shrink-0" aria-label="MG Logo">
-                    <polygon points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38"
-                             fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="miter"/>
-                    <text x="60" y="80" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900"
-                          font-size="54" fill="#ffffff" letter-spacing="-3">MG</text>
-                </svg>
+<!-- ========== HEADER ========== -->
+<header class="bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center space-x-4">
+            <!-- ✅ โลโก้ MG - ใส่รูปจริงที่นี่ -->
+            <img src="m2-logo.png" alt="M2 Motorsport" class="h-14 w-14 object-contain">
+                </div>
                 <div>
-                    <h1 class="logo-font text-xl sm:text-2xl font-bold tracking-widest text-white leading-none">M2 MOTORSPORT</h1>
-                    <p class="text-[11px] tracking-[0.35em] text-red-500 font-semibold mt-1">UBONRATCHATHANI</p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="num-font text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                            M2 MOTORSPORT
+                        </h1>
+                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-600 border border-rose-200/60">
+                            STOCK LIVE
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs tracking-[0.2em] text-slate-500 font-medium mt-1">
+                        UBONRATCHATHANI
+                    </p>
                 </div>
             </div>
 
+            <!-- Right Actions & Clock -->
             <div class="flex items-center gap-3 sm:gap-5">
-                <!-- ✅ นาฬิกาโซนเวลาไทย UTC+07:00 -->
-                <div class="hidden sm:flex flex-col items-end text-right">
-                    <span id="thai-time" class="font-mono text-lg font-bold text-white leading-none">--:--:--</span>
-                    <span id="thai-date" class="text-[11px] text-zinc-400 mt-0.5">เวลาไทย UTC+07:00</span>
+                <div class="hidden sm:flex flex-col items-end text-right bg-slate-50 px-3.5 py-1.5 rounded-xl border border-slate-200/70">
+                    <span id="thai-time" class="num-font text-base font-bold text-slate-800 leading-none">--:--:--</span>
+                    <span id="thai-date" class="text-[11px] text-slate-500 mt-1">เวลาไทย UTC+07:00</span>
                 </div>
                 <button onclick="fetchStockFromAppsScript()"
-                    class="flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-lg shadow-red-600/30 transition">
-                    <i class="fa-solid fa-rotate" id="sync-icon"></i>
-                    <span>ดึงข้อมูลสด</span>
+                    class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm shadow-rose-600/20 transition cursor-pointer">
+                    <i class="fa-solid fa-arrows-rotate text-xs" id="sync-icon"></i>
+                    <span>อัปเดตข้อมูล</span>
                 </button>
             </div>
         </div>
@@ -56,126 +77,214 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
-        <!-- Loading -->
-        <div id="loading-bar" class="hidden glass-card p-4 rounded-xl text-center text-red-400 text-sm animate-pulse">
-            <i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังเชื่อมต่อดึงข้อมูลจาก Google Sheets...
+        <!-- Loading Banner -->
+        <div id="loading-bar" class="hidden bento-card p-3.5 rounded-2xl flex items-center justify-center gap-2.5 text-rose-600 text-sm font-medium bg-rose-50/50 border-rose-200">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <span>กำลังซิงค์ข้อมูลสต็อกล่าสุดจาก Google Sheets...</span>
         </div>
 
-        <!-- ========== VIN AUDIT PANEL (นับตาม VIN) ========== -->
-        <div id="audit-panel" class="hidden glass-card rounded-xl p-5 border-l-4 border-red-500">
-            <h3 class="text-sm font-semibold text-white mb-3">
-                <i class="fa-solid fa-barcode text-red-500 mr-2"></i>ตรวจสอบการนับตามเลข VIN
-            </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-                <div class="bg-zinc-900/70 rounded-lg p-3">
-                    <p class="text-[11px] text-zinc-400">แถวทั้งหมดใน Sheet</p>
-                    <p class="text-2xl font-extrabold text-zinc-200" id="audit-rows">0</p>
+        <!-- ========== KPI SUMMARY CARDS (คลิกเพื่อกรองด่วนได้) ========== -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Total -->
+            <button onclick="quickFilter('ALL')" class="bento-card bento-card-interactive rounded-2xl p-5 text-left relative overflow-hidden group cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">รถในสต็อกทั้งหมด</p>
+                        <h3 class="num-font text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2" id="kpi-total">0</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
                 </div>
-                <div class="bg-zinc-900/70 rounded-lg p-3">
-                    <p class="text-[11px] text-zinc-400">แถวที่ <b>ไม่มี VIN</b></p>
-                    <p class="text-2xl font-extrabold text-red-400" id="audit-empty">0</p>
+                <p class="text-[11px] text-slate-400 mt-3 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> นับเฉพาะเลข VIN ไม่ซ้ำ
+                </p>
+            </button>
+
+            <!-- Available -->
+            <button onclick="quickFilter('ยังไม่มีจอง')" class="bento-card bento-card-interactive rounded-2xl p-5 text-left relative overflow-hidden group cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">พร้อมขาย (ว่าง)</p>
+                        <h3 class="num-font text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-2" id="kpi-available">0</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
                 </div>
-                <div class="bg-zinc-900/70 rounded-lg p-3">
-                    <p class="text-[11px] text-zinc-400">VIN <b>ซ้ำ</b> (กลุ่ม)</p>
-                    <p class="text-2xl font-extrabold text-amber-400" id="audit-dup">0</p>
+                <p class="text-[11px] text-emerald-600/80 font-medium mt-3 flex items-center gap-1">
+                    คลิกเพื่อดูรถว่างพร้อมส่งมอบ <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </p>
+            </button>
+
+            <!-- Reserved -->
+            <button onclick="quickFilter('ไฟแนนซ์')" class="bento-card bento-card-interactive rounded-2xl p-5 text-left relative overflow-hidden group cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">จองแล้ว / รอผล</p>
+                        <h3 class="num-font text-3xl sm:text-4xl font-extrabold text-amber-600 mt-2" id="kpi-reserved">0</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
                 </div>
-                <div class="bg-red-600/15 rounded-lg p-3 border border-red-500/30">
-                    <p class="text-[11px] text-red-300">นับตาม VIN (ไม่ซ้ำ)</p>
-                    <p class="text-2xl font-extrabold text-white" id="audit-final">0</p>
+                <p class="text-[11px] text-amber-600/80 font-medium mt-3 flex items-center gap-1">
+                    คลิกเพื่อดูคิวไฟแนนซ์/รอส่ง <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </p>
+            </button>
+
+            <!-- Aging -->
+            <button onclick="quickFilter('AGING')" class="bento-card bento-card-interactive rounded-2xl p-5 text-left relative overflow-hidden group cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">จอดนาน (>300 วัน)</p>
+                        <h3 class="num-font text-3xl sm:text-4xl font-extrabold text-rose-600 mt-2" id="kpi-aging">0</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
                 </div>
-            </div>
-            <p class="text-xs text-zinc-400 mt-3" id="audit-detail"></p>
-            <p class="text-[11px] text-zinc-500 mt-1">
-                💡 ถ้า "นับตาม VIN" ≠ จำนวนรถจริง → ให้ไปแก้ที่ Google Sheets (ลบแถวว่าง / แก้ VIN พิมพ์ผิดหรือซ้ำ)
-            </p>
+                <p class="text-[11px] text-rose-600/80 font-medium mt-3 flex items-center gap-1">
+                    คลิกเพื่อดูรถค้างสต็อกนาน <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </p>
+            </button>
         </div>
 
-        <!-- ========== KPI CARDS ========== -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="glass-card rounded-xl p-5 relative overflow-hidden">
-                <p class="text-xs font-medium text-zinc-400">รถในสต็อกทั้งหมด <span class="text-red-400">(นับตาม VIN)</span></p>
-                <h3 class="text-3xl font-extrabold text-white mt-1" id="kpi-total">0</h3>
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-white"></div>
-            </div>
-            <div class="glass-card rounded-xl p-5 relative overflow-hidden">
-                <p class="text-xs font-medium text-zinc-400">ยังไม่มีจอง (พร้อมขาย)</p>
-                <h3 class="text-3xl font-extrabold text-emerald-400 mt-1" id="kpi-available">0</h3>
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-500"></div>
-            </div>
-            <div class="glass-card rounded-xl p-5 relative overflow-hidden">
-                <p class="text-xs font-medium text-zinc-400">จองแล้ว / รอส่งมอบ</p>
-                <h3 class="text-3xl font-extrabold text-amber-400 mt-1" id="kpi-reserved">0</h3>
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-500"></div>
-            </div>
-            <div class="glass-card rounded-xl p-5 relative overflow-hidden">
-                <p class="text-xs font-medium text-zinc-400">รถจอดนาน (>300 วัน)</p>
-                <h3 class="text-3xl font-extrabold text-red-400 mt-1" id="kpi-aging">0</h3>
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-red-500"></div>
+        <!-- ========== VIN AUDIT DRAWER (พับเก็บได้เพื่อความสะอาดตา) ========== -->
+        <div id="audit-wrapper" class="hidden bento-card rounded-2xl overflow-hidden">
+            <button onclick="toggleAuditPanel()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <span id="audit-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-700">ตรวจสอบความถูกต้องของเลข VIN (VIN Audit)</span>
+                    <span id="audit-badge-summary" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">ปกติ</span>
+                </div>
+                <i id="audit-chevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+            </button>
+            <div id="audit-panel" class="hidden px-5 pb-5 pt-2 border-t border-slate-100">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center mt-2">
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
+                        <p class="text-xs text-slate-500">แถวทั้งหมดใน Sheet</p>
+                        <p class="num-font text-2xl font-bold text-slate-800 mt-0.5" id="audit-rows">0</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
+                        <p class="text-xs text-slate-500">แถวที่ไม่มี VIN</p>
+                        <p class="num-font text-2xl font-bold text-rose-600 mt-0.5" id="audit-empty">0</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
+                        <p class="text-xs text-slate-500">VIN ซ้ำ (กลุ่ม)</p>
+                        <p class="num-font text-2xl font-bold text-amber-600 mt-0.5" id="audit-dup">0</p>
+                    </div>
+                    <div class="bg-rose-50/70 rounded-xl p-3 border border-rose-200">
+                        <p class="text-xs text-rose-700 font-medium">นับตาม VIN สุทธิ</p>
+                        <p class="num-font text-2xl font-extrabold text-rose-600 mt-0.5" id="audit-final">0</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 mt-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200/60" id="audit-detail"></p>
             </div>
         </div>
 
-        <!-- ========== FILTERS ========== -->
-        <div class="glass-card rounded-xl p-4 flex flex-col md:flex-row gap-3">
-            <input type="text" id="search-input" placeholder="ค้นหา VIN, รุ่น, สี..." oninput="applyFilters()"
-                class="w-full md:w-1/3 bg-zinc-900/80 border border-zinc-700 text-zinc-200 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-red-500">
-            <select id="filter-model" onchange="applyFilters()" class="bg-zinc-900/80 border border-zinc-700 text-zinc-200 text-sm rounded-lg px-3 py-1.5">
-                <option value="ALL">ทุกลำดับรุ่น (Models)</option>
-            </select>
-            <select id="filter-status" onchange="applyFilters()" class="bg-zinc-900/80 border border-zinc-700 text-zinc-200 text-sm rounded-lg px-3 py-1.5">
-                <option value="ALL">ทุกสถานะการขาย</option>
-                <option value="ยังไม่มีจอง">ยังไม่มีจอง (ว่าง)</option>
-                <option value="ไฟแนนซ์">รอส่งมอบ / อนุมัติ</option>
-                <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
-            </select>
-        </div>
-
-        <!-- ========== CHARTS ========== -->
+        <!-- ========== CHARTS SECTION ========== -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="glass-card rounded-xl p-5 lg:col-span-2">
-                <h3 class="text-sm font-semibold text-zinc-200 mb-4">📊 จำนวนรถแยกตามรุ่น</h3>
-                <div class="h-60"><canvas id="chart-models"></canvas></div>
+            <div class="bento-card rounded-2xl p-5 lg:col-span-2">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800">จำนวนรถแยกตามรุ่น</h3>
+                        <p class="text-xs text-slate-400">แสดงภาพรวมรถแต่ละรุ่นที่มีอยู่ในสต็อกปัจจุบัน</p>
+                    </div>
+                </div>
+                <div class="h-64"><canvas id="chart-models"></canvas></div>
             </div>
-            <div class="glass-card rounded-xl p-5">
-                <h3 class="text-sm font-semibold text-zinc-200 mb-4">🎨 สัดส่วนสถานะสต็อก</h3>
-                <div class="h-60 flex justify-center"><canvas id="chart-status"></canvas></div>
+
+            <div class="bento-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800">สัดส่วนสถานะการขาย</h3>
+                    <p class="text-xs text-slate-400">เปรียบเทียบรถว่าง จองแล้ว และส่งมอบ</p>
+                </div>
+                <div class="h-56 flex justify-center items-center my-auto"><canvas id="chart-status"></canvas></div>
             </div>
         </div>
 
-        <!-- ========== TABLE ========== -->
-        <div class="glass-card rounded-xl overflow-hidden">
-            <div class="p-4 border-b border-zinc-800 flex justify-between items-center">
-                <h3 class="text-sm font-semibold text-zinc-200">📋 รายการสต็อกรถยนต์</h3>
-                <span id="table-count" class="text-xs text-zinc-400">0 รายการ</span>
+        <!-- ========== SEARCH, FILTERS & DATA TABLE ========== -->
+        <div class="bento-card rounded-2xl overflow-hidden">
+            <!-- Toolbar -->
+            <div class="p-4 sm:p-5 border-b border-slate-100 bg-white space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="text-base font-bold text-slate-800">รายการสต็อกรถยนต์</h3>
+                        <span id="table-count" class="num-font text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 คัน</span>
+                    </div>
+                    <button onclick="resetFilters()" id="reset-btn" class="hidden text-xs text-rose-600 hover:text-rose-700 font-medium items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i> ล้างตัวกรองทั้งหมด
+                    </button>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-5 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" placeholder="ค้นหาเลข VIN, รุ่นรถ, สี, หมายเหตุ..." oninput="applyFilters()"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl pl-9 pr-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition">
+                    </div>
+                    <div class="md:col-span-4">
+                        <select id="filter-model" onchange="applyFilters()"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition cursor-pointer">
+                            <option value="ALL">ทุกรุ่นรถ (All Models)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <select id="filter-status" onchange="applyFilters()"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition cursor-pointer">
+                            <option value="ALL">ทุกสถานะการขาย</option>
+                            <option value="ยังไม่มีจอง">🟢 ยังไม่มีจอง (พร้อมขาย)</option>
+                            <option value="ไฟแนนซ์">🟡 จองแล้ว / รอผลไฟแนนซ์</option>
+                            <option value="ส่งมอบแล้ว">⚪ ส่งมอบแล้ว</option>
+                            <option value="AGING">🔴 จอดนาน (>300 วัน)</option>
+                        </select>
+                    </div>
+                </div>
             </div>
+
+            <!-- Table -->
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left text-zinc-300">
-                    <thead class="text-xs text-zinc-400 uppercase bg-zinc-900/90 border-b border-zinc-800">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-500 font-semibold uppercase bg-slate-50/90 border-b border-slate-200/80">
                         <tr>
-                            <th class="px-4 py-3 text-center">ลำดับ</th>
-                            <th class="px-4 py-3">เลข VIN</th>
-                            <th class="px-4 py-3">รุ่นรถ (Model)</th>
-                            <th class="px-4 py-3 text-center">เกรด (Trim)</th>
-                            <th class="px-4 py-3 text-center">สี</th>
-                            <th class="px-4 py-3 text-center">วันจอดสต็อก</th>
-                            <th class="px-4 py-3 text-center">สถานะ</th>
-                            <th class="px-4 py-3">หมายเหตุ</th>
+                            <th class="px-4 py-3.5 text-center w-14">#</th>
+                            <th class="px-4 py-3.5">เลขตัวถัง (VIN)</th>
+                            <th class="px-4 py-3.5">รุ่นรถ (Model)</th>
+                            <th class="px-4 py-3.5 text-center">รุ่นย่อย (Trim)</th>
+                            <th class="px-4 py-3.5 text-center">สีรถ</th>
+                            <th class="px-4 py-3.5 text-center">ระยะเวลาจอด</th>
+                            <th class="px-4 py-3.5 text-center">สถานะ</th>
+                            <th class="px-4 py-3.5">หมายเหตุ</th>
                         </tr>
                     </thead>
-                    <tbody id="stock-table-body" class="divide-y divide-zinc-800/60"></tbody>
+                    <tbody id="stock-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
                 </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-12 text-center">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-car-burst text-lg"></i>
+                </div>
+                <p class="text-sm font-medium text-slate-600">ไม่พบข้อมูลรถยนต์ที่ตรงกับเงื่อนไข</p>
+                <p class="text-xs text-slate-400 mt-1">ลองเปลี่ยนคำค้นหาหรือกดล้างตัวกรองดูนะครับ</p>
             </div>
         </div>
 
         <!-- ========== FOOTER ========== -->
-        <footer class="text-center text-xs text-zinc-500 pt-2">
-            <i class="fa-regular fa-clock mr-1"></i> ระบบอ้างอิงเวลาประเทศไทย (UTC+07:00) —
-            <span id="last-sync">ยังไม่ได้อัปเดตข้อมูล</span>
+        <footer class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 pt-2 gap-2">
+            <span>M2 Motorsport Ubonratchathani • Inventory Management</span>
+            <span class="flex items-center gap-1.5">
+                <i class="fa-regular fa-clock"></i>
+                <span id="last-sync">รอการเชื่อมต่อข้อมูล...</span>
+            </span>
         </footer>
     </main>
 
     <!-- ========== JAVASCRIPT ========== -->
     <script>
-        // 🔴 Web App URL จาก Apps Script
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzA6b5KUgv-wEcbW-2bPNFFm6_Jv_lVlGlpGYVApRSavS_JmvrJWQpTwgLRKdwgKzG4sA/exec';
         const THAI_TZ = 'Asia/Bangkok';
 
@@ -184,18 +293,24 @@
         function updateThaiClock() {
             const n = new Date();
             document.getElementById('thai-time').textContent = n.toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false }) + ' น.';
-            document.getElementById('thai-date').textContent = n.toLocaleDateString('th-TH', { timeZone: THAI_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' • UTC+07:00';
+            document.getElementById('thai-date').textContent = n.toLocaleDateString('th-TH', { timeZone: THAI_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
         }
         setInterval(updateThaiClock, 1000);
         updateThaiClock();
 
-        // ===== คำนวณวันจอดสต็อก (ใช้ entryDate จาก Apps Script) =====
+        // ===== เปิด-ปิดแผง VIN Audit =====
+        function toggleAuditPanel() {
+            const panel = document.getElementById('audit-panel');
+            const chevron = document.getElementById('audit-chevron');
+            panel.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // ===== คำนวณวันจอดสต็อก =====
         function getDaysInStock(d) {
-            // Apps Script ส่ง field: entryDate (dd/MM/yyyy) หรือ days (จำนวนวัน)
             if (d.days && d.days > 0) return d.days;
             const raw = d.entryDate;
             if (raw) {
-                // แปลง dd/MM/yyyy → Date
                 const parts = String(raw).split('/');
                 if (parts.length === 3) {
                     const inDate = new Date(+parts[2], +parts[1] - 1, +parts[0]);
@@ -208,7 +323,7 @@
             return 0;
         }
 
-        // ===== ✅ นับตาม VIN: กรองแถวว่าง + dedup VIN ซ้ำ =====
+        // ===== ตรวจสอบและกรอง VIN ซ้ำ =====
         function auditByVin(rawData) {
             const rows = rawData.length;
             const noVin = [];
@@ -242,9 +357,9 @@
         let globalStockData = [];
         let modelChart = null, statusChart = null;
 
-        // Theme ของกราฟให้เข้าธีมดำ-แดง
-        Chart.defaults.color = '#a1a1aa';
-        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        // ตั้งค่ากราฟให้เข้ากับธีมสว่าง
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.borderColor = '#f1f5f9';
         Chart.defaults.font.family = 'Kanit';
 
         document.addEventListener('DOMContentLoaded', fetchStockFromAppsScript);
@@ -253,41 +368,43 @@
         async function fetchStockFromAppsScript() {
             const loading = document.getElementById('loading-bar');
             const syncIcon = document.getElementById('sync-icon');
-            const auditPanel = document.getElementById('audit-panel');
+            const auditWrapper = document.getElementById('audit-wrapper');
 
             loading.classList.remove('hidden');
             syncIcon.classList.add('fa-spin');
-            auditPanel.classList.add('hidden');
 
             try {
                 const res = await fetch(APPS_SCRIPT_URL);
                 const json = await res.json();
 
-                console.log('[RAW] Response:', json);
-
-                // ✅ ตรงกับ Apps Script ใหม่: json.items (ไม่ใช่ json.data)
                 if (json.status === 'success' && Array.isArray(json.items)) {
-                    console.log('[Server] totalRows:', json.totalRows);
-                    console.table(json.items);
-
                     const a = auditByVin(json.items);
-                    console.log('[VIN AUDIT]', a);
-
-                    // ✅ ใช้ข้อมูล dedup แล้ว (VIN ไม่ซ้ำ) เป็นข้อมูลหลัก
                     globalStockData = a.uniqueData;
 
-                    // แสดง Audit Panel
+                    // อัปเดตข้อมูล Audit Panel
                     document.getElementById('audit-rows').textContent = a.rows;
                     document.getElementById('audit-empty').textContent = a.emptyCount;
                     document.getElementById('audit-dup').textContent = a.dupList.length;
                     document.getElementById('audit-final').textContent = a.uniqueCount;
 
+                    const dot = document.getElementById('audit-status-dot');
+                    const badge = document.getElementById('audit-badge-summary');
+
+                    if (a.emptyCount > 0 || a.dupList.length > 0) {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+                        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium';
+                        badge.textContent = `พบจุดสังเกต (${a.emptyCount} ว่าง / ${a.dupList.length} ซ้ำ)`;
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+                        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium';
+                        badge.textContent = `ข้อมูลสมบูรณ์ ${a.uniqueCount} คัน`;
+                    }
+
                     let detail = `สรุป: แถวทั้งหมด ${a.rows} → มี VIN ${a.withVinCount} → VIN ไม่ซ้ำ ${a.uniqueCount} คัน`;
-                    if (a.emptyCount > 0) detail += ` | ⚠️ ${a.emptyCount} แถวไม่มี VIN (นับไม่เข้า)`;
+                    if (a.emptyCount > 0) detail += ` | ⚠️ ${a.emptyCount} แถวไม่มี VIN (ไม่นำมานับ)`;
                     if (a.dupList.length > 0) detail += ` | 🔁 VIN ซ้ำ: ${a.dupList.join(', ')}`;
-                    if (a.uniqueCount !== a.rows) detail += ` → นี่คือเหตุผลที่ ${a.rows} กลายเป็น ${a.uniqueCount}`;
                     document.getElementById('audit-detail').textContent = detail;
-                    auditPanel.classList.remove('hidden');
+                    auditWrapper.classList.remove('hidden');
 
                     initModelOptions(globalStockData);
                     renderDashboard(globalStockData);
@@ -310,7 +427,7 @@
         function initModelOptions(data) {
             const select = document.getElementById('filter-model');
             const models = [...new Set(data.map(d => (d.model || '').split('(')[0].trim()))];
-            select.innerHTML = '<option value="ALL">ทุกลำดับรุ่น (Models)</option>';
+            select.innerHTML = '<option value="ALL">ทุกรุ่นรถ (All Models)</option>';
             models.forEach(m => {
                 if (m) {
                     const opt = document.createElement('option');
@@ -321,42 +438,73 @@
             });
         }
 
+        // ===== คลิกการ์ด KPI เพื่อกรองด่วน =====
+        function quickFilter(statusValue) {
+            document.getElementById('filter-status').value = statusValue;
+            applyFilters();
+            document.getElementById('stock-table-body').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-model').value = 'ALL';
+            document.getElementById('filter-status').value = 'ALL';
+            applyFilters();
+        }
+
         // ===== Apply Filters =====
         function applyFilters() {
             const search = document.getElementById('search-input').value.toLowerCase();
             const model = document.getElementById('filter-model').value;
             const status = document.getElementById('filter-status').value;
 
+            const isFiltering = search !== '' || model !== 'ALL' || status !== 'ALL';
+            const resetBtn = document.getElementById('reset-btn');
+            if (isFiltering) {
+                resetBtn.classList.remove('hidden');
+                resetBtn.classList.add('inline-flex');
+            } else {
+                resetBtn.classList.add('hidden');
+                resetBtn.classList.remove('inline-flex');
+            }
+
             const filtered = globalStockData.filter(d => {
                 const matchSearch =
                     (d.vin || '').toLowerCase().includes(search) ||
                     (d.model || '').toLowerCase().includes(search) ||
-                    (d.color || '').toLowerCase().includes(search);
+                    (d.color || '').toLowerCase().includes(search) ||
+                    (d.note || '').toLowerCase().includes(search);
                 const matchModel = (model === 'ALL') || (d.model || '').startsWith(model);
                 let matchStatus = true;
                 if (status === 'ยังไม่มีจอง') matchStatus = (d.status || '').includes('ยังไม่มีจอง');
                 else if (status === 'ไฟแนนซ์') matchStatus = (d.status || '').includes('ไฟแนนซ์') || (d.status || '').includes('รอเซ็น');
                 else if (status === 'ส่งมอบแล้ว') matchStatus = (d.status || '').includes('ส่งมอบแล้ว');
+                else if (status === 'AGING') matchStatus = getDaysInStock(d) > 300;
                 return matchSearch && matchModel && matchStatus;
             });
 
-            renderDashboard(filtered);
+            // อัปเดต KPI จากข้อมูลทั้งหมดเสมอ เพื่อให้เห็นภาพรวมตลอดเวลา และอัปเดตกราฟ+ตารางตามที่กรอง
+            updateKPICards(globalStockData);
+            renderCharts(filtered);
+            renderTable(filtered);
+        }
+
+        function updateKPICards(allData) {
+            document.getElementById('kpi-total').textContent = allData.length;
+            document.getElementById('kpi-available').textContent = allData.filter(d => (d.status || '').includes('ยังไม่มีจอง')).length;
+            document.getElementById('kpi-reserved').textContent = allData.filter(d => (d.status || '').includes('ไฟแนนซ์') || (d.status || '').includes('รอเซ็น')).length;
+            document.getElementById('kpi-aging').textContent = allData.filter(d => getDaysInStock(d) > 300).length;
         }
 
         // ===== Render Dashboard =====
         function renderDashboard(data) {
-            document.getElementById('kpi-total').textContent = data.length;
-            document.getElementById('kpi-available').textContent = data.filter(d => (d.status || '').includes('ยังไม่มีจอง')).length;
-            document.getElementById('kpi-reserved').textContent = data.filter(d => (d.status || '').includes('ไฟแนนซ์') || (d.status || '').includes('รอเซ็น')).length;
-            document.getElementById('kpi-aging').textContent = data.filter(d => getDaysInStock(d) > 300).length;
-
+            updateKPICards(data);
             renderCharts(data);
             renderTable(data);
         }
 
         // ===== Charts =====
         function renderCharts(data) {
-            // Bar Chart: จำนวนรถแยกตามรุ่น
             const modelMap = {};
             data.forEach(d => {
                 const name = (d.model || '').split('(')[0].trim();
@@ -371,18 +519,23 @@
                     datasets: [{
                         label: 'จำนวน (คัน)',
                         data: Object.values(modelMap),
-                        backgroundColor: '#dc2626',
-                        borderRadius: 6
+                        backgroundColor: '#e11d48',
+                        hoverBackgroundColor: '#be123c',
+                        borderRadius: 8,
+                        barPercentage: 0.6
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } }
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } },
+                        x: { grid: { display: false } }
+                    }
                 }
             });
 
-            // Doughnut Chart: สัดส่วนสถานะ
             let avail = 0, res = 0, del = 0;
             data.forEach(d => {
                 const st = d.status || '';
@@ -395,18 +548,24 @@
             statusChart = new Chart(document.getElementById('chart-status'), {
                 type: 'doughnut',
                 data: {
-                    labels: ['ยังไม่มีจอง', 'จอง/รอผล', 'ส่งมอบแล้ว'],
+                    labels: ['พร้อมขาย', 'จอง/รอผล', 'ส่งมอบแล้ว'],
                     datasets: [{
                         data: [avail, res, del],
-                        backgroundColor: ['#10b981', '#f59e0b', '#3f3f46'],
-                        borderColor: '#09090b',
-                        borderWidth: 2
+                        backgroundColor: ['#10b981', '#f59e0b', '#94a3b8'],
+                        borderColor: '#ffffff',
+                        borderWidth: 3
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '70%'
+                    cutout: '72%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 16 }
+                        }
+                    }
                 }
             });
         }
@@ -414,34 +573,41 @@
         // ===== Table =====
         function renderTable(data) {
             const tbody = document.getElementById('stock-table-body');
-            document.getElementById('table-count').textContent = `${data.length} รายการ`;
+            const emptyState = document.getElementById('empty-state');
+            document.getElementById('table-count').textContent = `${data.length} คัน`;
             tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
 
             data.forEach((d, i) => {
                 const days = getDaysInStock(d);
                 const st = d.status || '';
 
                 let badge = st.includes('ยังไม่มีจอง')
-                    ? `<span class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ยังไม่มีจอง</span>`
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>ยังไม่มีจอง</span>`
                     : st.includes('ส่งมอบแล้ว')
-                    ? `<span class="px-2 py-0.5 text-xs rounded bg-zinc-700 text-zinc-300">ส่งมอบแล้ว</span>`
-                    : `<span class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">${st}</span>`;
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>ส่งมอบแล้ว</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-amber-50 text-amber-700 border border-amber-200/80"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${st}</span>`;
 
-                let daysBadge = days > 1000
-                    ? `<span class="px-2 py-0.5 text-xs font-bold rounded bg-red-500/20 text-red-400 border border-red-500/30">${days} วัน ⚠️</span>`
-                    : `<span class="text-zinc-300">${days} วัน</span>`;
+                let daysBadge = days > 300
+                    ? `<span class="num-font inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-bold rounded-md bg-rose-50 text-rose-600 border border-rose-200">${days} วัน</span>`
+                    : `<span class="num-font text-slate-600 font-medium">${days} วัน</span>`;
 
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-zinc-800/40 transition-colors';
+                tr.className = 'hover:bg-slate-50/90 transition-colors';
                 tr.innerHTML = `
-                    <td class="px-4 py-3 text-center text-xs text-zinc-500 font-mono">${i + 1}</td>
-                    <td class="px-4 py-3 font-mono text-xs font-medium text-zinc-200">${d.vin || '-'}</td>
-                    <td class="px-4 py-3 font-bold text-white">${d.model || '-'}</td>
-                    <td class="px-4 py-3 text-center"><span class="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-xs">${d.trim || '-'}</span></td>
-                    <td class="px-4 py-3 text-center text-xs">${d.color || '-'}</td>
-                    <td class="px-4 py-3 text-center">${daysBadge}</td>
-                    <td class="px-4 py-3 text-center">${badge}</td>
-                    <td class="px-4 py-3 text-xs text-zinc-400">${d.note || ''}</td>
+                    <td class="px-4 py-3.5 text-center text-xs text-slate-400 num-font">${i + 1}</td>
+                    <td class="px-4 py-3.5 font-mono text-xs font-semibold text-slate-700 tracking-wide">${d.vin || '-'}</td>
+                    <td class="px-4 py-3.5 font-bold text-slate-900">${d.model || '-'}</td>
+                    <td class="px-4 py-3.5 text-center"><span class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-md text-xs">${d.trim || '-'}</span></td>
+                    <td class="px-4 py-3.5 text-center text-xs text-slate-600 font-medium">${d.color || '-'}</td>
+                    <td class="px-4 py-3.5 text-center">${daysBadge}</td>
+                    <td class="px-4 py-3.5 text-center">${badge}</td>
+                    <td class="px-4 py-3.5 text-xs text-slate-500">${d.note || '-'}</td>
                 `;
                 tbody.appendChild(tr);
             });
