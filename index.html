@@ -21,12 +21,9 @@
 </head>
 <body class="min-h-screen pb-10">
 
-    <!-- Header -->
     <header class="bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <div class="flex items-center space-x-4">
-                <!-- ✅ โลโก้ MG (SVG) — ถ้ามีไฟล์รูปจริงให้เปลี่ยนเป็น:
-                     <img src="m2-logo.png" alt="M2 Motorsport" class="h-14 w-14 object-contain"> -->
                 <svg viewBox="0 0 120 120" class="h-14 w-14 shrink-0" aria-label="MG Logo">
                     <polygon points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38"
                              fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="miter"/>
@@ -38,14 +35,12 @@
                     <p class="text-[11px] tracking-[0.35em] text-red-500 font-semibold mt-1">UBONRATCHATHANI</p>
                 </div>
             </div>
-
             <div class="flex items-center gap-3 sm:gap-5">
-                <!-- ✅ นาฬิกาโซนเวลาไทย UTC+07:00 -->
                 <div class="hidden sm:flex flex-col items-end text-right">
                     <span id="thai-time" class="font-mono text-lg font-bold text-white leading-none">--:--:--</span>
                     <span id="thai-date" class="text-[11px] text-zinc-400 mt-0.5">เวลาไทย UTC+07:00</span>
                 </div>
-                <button id="btn-sync" onclick="fetchStockFromAppsScript()"
+                <button onclick="fetchStockFromAppsScript()"
                     class="flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-lg shadow-red-600/30 transition">
                     <i class="fa-solid fa-rotate" id="sync-icon"></i>
                     <span>ดึงข้อมูลสด</span>
@@ -57,7 +52,24 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
         <div id="loading-bar" class="hidden glass-card p-4 rounded-xl text-center text-red-400 text-sm animate-pulse">
-            <i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังเชื่อมต่อดึงข้อมูลจาก Google Sheets ผ่าน Apps Script...
+            <i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังเชื่อมต่อดึงข้อมูลจาก Google Sheets...
+        </div>
+
+        <!-- ✅ Debug Panel: แสดงจำนวนแถวที่ได้รับจริง + แถวที่ถูกกรอง -->
+        <div id="debug-panel" class="hidden glass-card rounded-xl p-4 border-l-4 border-amber-500">
+            <div class="flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+                <div class="flex-1 text-sm">
+                    <p class="font-semibold text-amber-300">⚠️ ตรวจพบความไม่ตรงกันของจำนวนข้อมูล</p>
+                    <p class="text-zinc-300 mt-1" id="debug-msg"></p>
+                    <p class="text-xs text-zinc-500 mt-2">
+                        💡 สาเหตุส่วนใหญ่: <b>แถวว่างใน Google Sheets</b> หรือ <b>VIN ซ้ำ/หาย</b> —
+                        ตรวจสอบ Sheet แถวท้ายๆ หรือแถวที่ข้อมูลไม่ครบ
+                    </p>
+                </div>
+                <button onclick="document.getElementById('debug-panel').classList.add('hidden')"
+                    class="text-zinc-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
         </div>
 
         <!-- KPI Cards -->
@@ -136,7 +148,6 @@
             </div>
         </div>
 
-        <!-- Footer: เวลาอ้างอิง + อัปเดตล่าสุด -->
         <footer class="text-center text-xs text-zinc-500 pt-2">
             <i class="fa-regular fa-clock mr-1"></i> ระบบอ้างอิงเวลาประเทศไทย (UTC+07:00) —
             <span id="last-sync">ยังไม่ได้อัปเดตข้อมูล</span>
@@ -144,46 +155,31 @@
     </main>
 
     <script>
-        // 🔴 Web App URL จาก Apps Script
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyd8CeDSB03eSmEguIo0XOFHVkrMFf5PyOSmKv9qXpL8KqvzKkh0ZcofcjQ5kNhGW8u/exec';
-
-        // ✅ ===== ส่วนจัดการโซนเวลาไทย (UTC+07:00) =====
         const THAI_TZ = 'Asia/Bangkok';
 
-        // คืนค่า "ตอนนี้" ในเวลาไทยเป็น Date object (ใช้คำนวณจำนวนวัน)
-        function thaiNow() {
-            return new Date(new Date().toLocaleString('en-US', { timeZone: THAI_TZ }));
-        }
-
-        // นาฬิกาสดบน Header
+        function thaiNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: THAI_TZ })); }
         function updateThaiClock() {
             const now = new Date();
-            const time = now.toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false });
-            const date = now.toLocaleDateString('th-TH', { timeZone: THAI_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-            document.getElementById('thai-time').textContent = time + ' น.';
-            document.getElementById('thai-date').textContent = date + ' • UTC+07:00';
+            document.getElementById('thai-time').textContent = now.toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false }) + ' น.';
+            document.getElementById('thai-date').textContent = now.toLocaleDateString('th-TH', { timeZone: THAI_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' • UTC+07:00';
         }
-        setInterval(updateThaiClock, 1000);
-        updateThaiClock();
+        setInterval(updateThaiClock, 1000); updateThaiClock();
 
-        // ✅ นับวันจอดสต็อกใหม่ด้วยไทม์โซนไทย (ถ้ามีคอลัมน์วันที่ใน Sheet)
         function getDaysInStock(d) {
-            const raw = d.stockDate || d.stockInDate || d.dateInStock; // ชื่อคอลัมน์วันที่ใน Sheets
+            const raw = d.stockDate || d.stockInDate || d.dateInStock;
             if (raw) {
                 const inDate = new Date(raw);
                 const today = thaiNow();
-                inDate.setHours(0, 0, 0, 0);
-                today.setHours(0, 0, 0, 0);
+                inDate.setHours(0,0,0,0); today.setHours(0,0,0,0);
                 return Math.max(0, Math.floor((today - inDate) / 86400000));
             }
-            return d.daysInStock; // fallback: ใช้ค่าที่ server คำนวณมา
+            return d.daysInStock;
         }
 
         let globalStockData = [];
-        let modelChart = null;
-        let statusChart = null;
+        let modelChart = null, statusChart = null;
 
-        // ✅ Theme ของกราฟให้เข้าธีมดำ-แดง
         Chart.defaults.color = '#a1a1aa';
         Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
         Chart.defaults.font.family = 'Kanit';
@@ -193,27 +189,53 @@
         async function fetchStockFromAppsScript() {
             const loading = document.getElementById('loading-bar');
             const syncIcon = document.getElementById('sync-icon');
+            const debugPanel = document.getElementById('debug-panel');
 
             loading.classList.remove('hidden');
             syncIcon.classList.add('fa-spin');
+            debugPanel.classList.add('hidden');
 
             try {
                 const res = await fetch(APPS_SCRIPT_URL);
                 const json = await res.json();
 
                 if (json.status === 'success') {
-                    globalStockData = json.data;
+                    const RAW_COUNT = json.data.length;
+                    console.log('[DEBUG] จำนวนแถวที่ได้จาก Apps Script:', RAW_COUNT);
+                    console.table(json.data); // ✅ เปิด Console (F12) ดูข้อมูลเต็มๆ ได้
+
+                    // ✅ กรองแถวว่าง / VIN หาย ออก (สาเหตุหลักที่ 30 → 28)
+                    const validData = json.data.filter(d => {
+                        const vin = (d.vin || '').toString().trim();
+                        const model = (d.modelRaw || '').toString().trim();
+                        return vin.length >= 5 && model.length > 0; // VIN ปกติ 17 ตัว, ใช้ >=5 จับ VIN ย่อ
+                    });
+
+                    const DROPPED = RAW_COUNT - validData.length;
+                    console.log(`[DEBUG] ผ่านการกรอง: ${validData.length} | ถูกตัดออก: ${DROPPED}`);
+
+                    // ✅ แสดง Debug Panel ถ้าจำนวนไม่ตรง
+                    if (RAW_COUNT !== validData.length || RAW_COUNT !== 30) {
+                        document.getElementById('debug-msg').innerHTML = `
+                            ได้รับจาก Server: <b class="text-white">${RAW_COUNT}</b> แถว →
+                            หลังกรองแถวว่าง/VINหาย: <b class="text-emerald-400">${validData.length}</b> คัน
+                            ${DROPPED > 0 ? `| ตัดออก <b class="text-red-400">${DROPPED}</b> แถว (VIN/รุ่น ว่าง)` : ''}
+                        `;
+                        debugPanel.classList.remove('hidden');
+                    }
+
+                    globalStockData = validData;
                     initModelOptions(globalStockData);
                     renderDashboard(globalStockData);
-                    // ✅ บันทึกเวลาอัปเดตล่าสุด (ไทย)
+
                     document.getElementById('last-sync').textContent =
                         'อัปเดตล่าสุด: ' + new Date().toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false }) + ' น.';
                 } else {
-                    alert('เกิดข้อผิดพลาดในการดึงข้อมูล: ' + json.message);
+                    alert('เกิดข้อผิดพลาด: ' + json.message);
                 }
             } catch (err) {
                 console.error('Fetch Error:', err);
-                alert('ไม่สามารถเชื่อมต่อ Apps Script ได้ กรุณาตรวจสอบ URL หรือการตั้งค่า Deploy');
+                alert('ไม่สามารถเชื่อมต่อ Apps Script ได้');
             } finally {
                 loading.classList.add('hidden');
                 syncIcon.classList.remove('fa-spin');
@@ -227,8 +249,7 @@
             models.forEach(m => {
                 if (m) {
                     const opt = document.createElement('option');
-                    opt.value = m;
-                    opt.textContent = m;
+                    opt.value = m; opt.textContent = m;
                     select.appendChild(opt);
                 }
             });
@@ -248,7 +269,6 @@
                 else if (status === 'ส่งมอบแล้ว') matchStatus = d.status.includes('ส่งมอบแล้ว');
                 return matchSearch && matchModel && matchStatus;
             });
-
             renderDashboard(filtered);
         }
 
@@ -257,42 +277,28 @@
             document.getElementById('kpi-available').textContent = data.filter(d => d.status.includes('ยังไม่มีจอง')).length;
             document.getElementById('kpi-reserved').textContent = data.filter(d => d.status.includes('ไฟแนนซ์') || d.status.includes('รอเซ็น')).length;
             document.getElementById('kpi-aging').textContent = data.filter(d => getDaysInStock(d) > 300).length;
-
             renderCharts(data);
             renderTable(data);
         }
 
         function renderCharts(data) {
             const modelMap = {};
-            data.forEach(d => {
-                const name = d.modelRaw.split('(')[0].trim();
-                modelMap[name] = (modelMap[name] || 0) + 1;
-            });
+            data.forEach(d => { const n = d.modelRaw.split('(')[0].trim(); modelMap[n] = (modelMap[n]||0)+1; });
 
             if (modelChart) modelChart.destroy();
             modelChart = new Chart(document.getElementById('chart-models'), {
                 type: 'bar',
-                data: {
-                    labels: Object.keys(modelMap),
-                    datasets: [{ label: 'จำนวน (คัน)', data: Object.values(modelMap), backgroundColor: '#dc2626', borderRadius: 6 }]
-                },
+                data: { labels: Object.keys(modelMap), datasets: [{ label: 'จำนวน (คัน)', data: Object.values(modelMap), backgroundColor: '#dc2626', borderRadius: 6 }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
 
-            let avail = 0, res = 0, del = 0;
-            data.forEach(d => {
-                if (d.status.includes('ยังไม่มีจอง')) avail++;
-                else if (d.status.includes('ส่งมอบแล้ว')) del++;
-                else res++;
-            });
+            let avail=0, res=0, del=0;
+            data.forEach(d => { if (d.status.includes('ยังไม่มีจอง')) avail++; else if (d.status.includes('ส่งมอบแล้ว')) del++; else res++; });
 
             if (statusChart) statusChart.destroy();
             statusChart = new Chart(document.getElementById('chart-status'), {
                 type: 'doughnut',
-                data: {
-                    labels: ['ยังไม่มีจอง', 'จอง/รอผล', 'ส่งมอบแล้ว'],
-                    datasets: [{ data: [avail, res, del], backgroundColor: ['#10b981', '#f59e0b', '#3f3f46'], borderColor: '#09090b', borderWidth: 2 }]
-                },
+                data: { labels: ['ยังไม่มีจอง','จอง/รอผล','ส่งมอบแล้ว'], datasets: [{ data: [avail,res,del], backgroundColor: ['#10b981','#f59e0b','#3f3f46'], borderColor: '#09090b', borderWidth: 2 }] },
                 options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
             });
         }
@@ -303,7 +309,7 @@
             tbody.innerHTML = '';
 
             data.forEach((d, i) => {
-                const days = getDaysInStock(d); // ✅ ใช้วันที่คำนวณตามโซนไทย
+                const days = getDaysInStock(d);
                 let badge = d.status.includes('ยังไม่มีจอง')
                     ? `<span class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ยังไม่มีจอง</span>`
                     : d.status.includes('ส่งมอบแล้ว')
@@ -317,14 +323,14 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-zinc-800/40 transition-colors';
                 tr.innerHTML = `
-                    <td class="px-4 py-3 text-center text-xs text-zinc-500 font-mono">${i + 1}</td>
+                    <td class="px-4 py-3 text-center text-xs text-zinc-500 font-mono">${i+1}</td>
                     <td class="px-4 py-3 font-mono text-xs font-medium text-zinc-200">${d.vin}</td>
                     <td class="px-4 py-3 font-bold text-white">${d.modelRaw}</td>
                     <td class="px-4 py-3 text-center"><span class="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-xs">${d.trim}</span></td>
                     <td class="px-4 py-3 text-center text-xs">${d.color}</td>
                     <td class="px-4 py-3 text-center">${daysBadge}</td>
                     <td class="px-4 py-3 text-center">${badge}</td>
-                    <td class="px-4 py-3 text-xs text-zinc-400">${d.note || ''} ${d.remark || ''}</td>
+                    <td class="px-4 py-3 text-xs text-zinc-400">${d.note||''} ${d.remark||''}</td>
                 `;
                 tbody.appendChild(tr);
             });
