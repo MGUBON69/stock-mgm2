@@ -8,21 +8,25 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
     <style>
         body { font-family: 'Kanit', sans-serif; background-color: #09090b; color: #fafafa; }
         .logo-font { font-family: 'Rajdhani', 'Kanit', sans-serif; }
-        .glass-card { background: rgba(24,24,27,0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
-        .glass-card:hover { border-color: rgba(220,38,38,0.35); }
-        ::-webkit-scrollbar { width:6px; height:6px; }
-        ::-webkit-scrollbar-track { background:#09090b; }
-        ::-webkit-scrollbar-thumb { background:#3f3f46; border-radius:3px; }
+        .glass-card { background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-card:hover { border-color: rgba(220, 38, 38, 0.35); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
     </style>
 </head>
 <body class="min-h-screen pb-10">
 
+    <!-- ========== HEADER ========== -->
     <header class="bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <div class="flex items-center space-x-4">
+                <!-- ✅ โลโก้ MG แบบ SVG (octagon) — ถ้ามีไฟล์รูปจริงให้เปลี่ยนเป็น:
+                     <img src="m2-logo.png" alt="M2 Motorsport" class="h-14 w-14 object-contain"> -->
                 <svg viewBox="0 0 120 120" class="h-14 w-14 shrink-0" aria-label="MG Logo">
                     <polygon points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38"
                              fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="miter"/>
@@ -34,14 +38,17 @@
                     <p class="text-[11px] tracking-[0.35em] text-red-500 font-semibold mt-1">UBONRATCHATHANI</p>
                 </div>
             </div>
+
             <div class="flex items-center gap-3 sm:gap-5">
+                <!-- ✅ นาฬิกาโซนเวลาไทย UTC+07:00 -->
                 <div class="hidden sm:flex flex-col items-end text-right">
                     <span id="thai-time" class="font-mono text-lg font-bold text-white leading-none">--:--:--</span>
                     <span id="thai-date" class="text-[11px] text-zinc-400 mt-0.5">เวลาไทย UTC+07:00</span>
                 </div>
                 <button onclick="fetchStockFromAppsScript()"
                     class="flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-lg shadow-red-600/30 transition">
-                    <i class="fa-solid fa-rotate" id="sync-icon"></i><span>ดึงข้อมูลสด</span>
+                    <i class="fa-solid fa-rotate" id="sync-icon"></i>
+                    <span>ดึงข้อมูลสด</span>
                 </button>
             </div>
         </div>
@@ -49,13 +56,16 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
+        <!-- Loading -->
         <div id="loading-bar" class="hidden glass-card p-4 rounded-xl text-center text-red-400 text-sm animate-pulse">
             <i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังเชื่อมต่อดึงข้อมูลจาก Google Sheets...
         </div>
 
-        <!-- ✅ VIN AUDIT PANEL : แสดงการนับตาม VIN -->
+        <!-- ========== VIN AUDIT PANEL (นับตาม VIN) ========== -->
         <div id="audit-panel" class="hidden glass-card rounded-xl p-5 border-l-4 border-red-500">
-            <h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-barcode text-red-500 mr-2"></i>ตรวจสอบการนับตามเลข VIN</h3>
+            <h3 class="text-sm font-semibold text-white mb-3">
+                <i class="fa-solid fa-barcode text-red-500 mr-2"></i>ตรวจสอบการนับตามเลข VIN
+            </h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
                 <div class="bg-zinc-900/70 rounded-lg p-3">
                     <p class="text-[11px] text-zinc-400">แถวทั้งหมดใน Sheet</p>
@@ -75,10 +85,12 @@
                 </div>
             </div>
             <p class="text-xs text-zinc-400 mt-3" id="audit-detail"></p>
-            <p class="text-[11px] text-zinc-500 mt-1">💡 ถ้า "นับตาม VIN" ≠ จำนวนรถจริง ให้ไปแก้ที่ Google Sheets (ลบแถวว่าง / แก้ VIN ที่พิมพ์ผิดหรือซ้ำ)</p>
+            <p class="text-[11px] text-zinc-500 mt-1">
+                💡 ถ้า "นับตาม VIN" ≠ จำนวนรถจริง → ให้ไปแก้ที่ Google Sheets (ลบแถวว่าง / แก้ VIN พิมพ์ผิดหรือซ้ำ)
+            </p>
         </div>
 
-        <!-- KPI Cards -->
+        <!-- ========== KPI CARDS ========== -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="glass-card rounded-xl p-5 relative overflow-hidden">
                 <p class="text-xs font-medium text-zinc-400">รถในสต็อกทั้งหมด <span class="text-red-400">(นับตาม VIN)</span></p>
@@ -102,7 +114,7 @@
             </div>
         </div>
 
-        <!-- Filters -->
+        <!-- ========== FILTERS ========== -->
         <div class="glass-card rounded-xl p-4 flex flex-col md:flex-row gap-3">
             <input type="text" id="search-input" placeholder="ค้นหา VIN, รุ่น, สี..." oninput="applyFilters()"
                 class="w-full md:w-1/3 bg-zinc-900/80 border border-zinc-700 text-zinc-200 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-red-500">
@@ -117,7 +129,7 @@
             </select>
         </div>
 
-        <!-- Charts -->
+        <!-- ========== CHARTS ========== -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="glass-card rounded-xl p-5 lg:col-span-2">
                 <h3 class="text-sm font-semibold text-zinc-200 mb-4">📊 จำนวนรถแยกตามรุ่น</h3>
@@ -129,7 +141,7 @@
             </div>
         </div>
 
-        <!-- Table -->
+        <!-- ========== TABLE ========== -->
         <div class="glass-card rounded-xl overflow-hidden">
             <div class="p-4 border-b border-zinc-800 flex justify-between items-center">
                 <h3 class="text-sm font-semibold text-zinc-200">📋 รายการสต็อกรถยนต์</h3>
@@ -154,187 +166,283 @@
             </div>
         </div>
 
+        <!-- ========== FOOTER ========== -->
         <footer class="text-center text-xs text-zinc-500 pt-2">
             <i class="fa-regular fa-clock mr-1"></i> ระบบอ้างอิงเวลาประเทศไทย (UTC+07:00) —
             <span id="last-sync">ยังไม่ได้อัปเดตข้อมูล</span>
         </footer>
     </main>
 
+    <!-- ========== JAVASCRIPT ========== -->
     <script>
+        // 🔴 Web App URL จาก Apps Script
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyd8CeDSB03eSmEguIo0XOFHVkrMFf5PyOSmKv9qXpL8KqvzKkh0ZcofcjQ5kNhGW8u/exec';
         const THAI_TZ = 'Asia/Bangkok';
 
-        // ===== เวลาไทย =====
-        function thaiNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:THAI_TZ})); }
-        function updateThaiClock(){
+        // ===== นาฬิกาไทย =====
+        function thaiNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: THAI_TZ })); }
+        function updateThaiClock() {
             const n = new Date();
-            document.getElementById('thai-time').textContent = n.toLocaleTimeString('th-TH',{timeZone:THAI_TZ,hour12:false})+' น.';
-            document.getElementById('thai-date').textContent = n.toLocaleDateString('th-TH',{timeZone:THAI_TZ,weekday:'short',day:'numeric',month:'short',year:'numeric'})+' • UTC+07:00';
+            document.getElementById('thai-time').textContent = n.toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false }) + ' น.';
+            document.getElementById('thai-date').textContent = n.toLocaleDateString('th-TH', { timeZone: THAI_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' • UTC+07:00';
         }
-        setInterval(updateThaiClock,1000); updateThaiClock();
+        setInterval(updateThaiClock, 1000);
+        updateThaiClock();
 
-        function getDaysInStock(d){
-            const raw = d.stockDate || d.stockInDate || d.dateInStock;
-            if (raw){ const i=new Date(raw), t=thaiNow(); i.setHours(0,0,0,0); t.setHours(0,0,0,0); return Math.max(0,Math.floor((t-i)/86400000)); }
-            return d.daysInStock;
+        // ===== คำนวณวันจอดสต็อก (ใช้ entryDate จาก Apps Script) =====
+        function getDaysInStock(d) {
+            // Apps Script ส่ง field: entryDate (dd/MM/yyyy) หรือ days (จำนวนวัน)
+            if (d.days && d.days > 0) return d.days;
+            const raw = d.entryDate;
+            if (raw) {
+                // แปลง dd/MM/yyyy → Date
+                const parts = String(raw).split('/');
+                if (parts.length === 3) {
+                    const inDate = new Date(+parts[2], +parts[1] - 1, +parts[0]);
+                    const today = thaiNow();
+                    inDate.setHours(0, 0, 0, 0);
+                    today.setHours(0, 0, 0, 0);
+                    return Math.max(0, Math.floor((today - inDate) / 86400000));
+                }
+            }
+            return 0;
         }
 
-        // ✅ ===== นับตาม VIN: กรองแถวว่าง + dedup VIN ซ้ำ =====
-        function auditByVin(rawData){
+        // ===== ✅ นับตาม VIN: กรองแถวว่าง + dedup VIN ซ้ำ =====
+        function auditByVin(rawData) {
             const rows = rawData.length;
             const noVin = [];
             const withVin = [];
-            rawData.forEach(d=>{
-                const vin = (d.vin||'').toString().trim().toUpperCase();
+
+            rawData.forEach(d => {
+                const vin = (d.vin || '').toString().trim().toUpperCase();
                 if (vin === '') noVin.push(d);
-                else withVin.push(Object.assign({}, d, {vinNorm: vin}));
+                else withVin.push(Object.assign({}, d, { vinNorm: vin }));
             });
+
             const seen = new Set();
             const dupSet = new Set();
             const unique = [];
-            withVin.forEach(d=>{
+
+            withVin.forEach(d => {
                 if (seen.has(d.vinNorm)) dupSet.add(d.vinNorm);
                 else { seen.add(d.vinNorm); unique.push(d); }
             });
+
             return {
                 rows,
                 emptyCount: noVin.length,
-                withVinCount: withVin.length,   // วิธี A: นับแถวที่มี VIN
-                uniqueCount: unique.length,      // วิธี B: VIN ไม่ซ้ำ (ค่าเริ่มต้น)
+                withVinCount: withVin.length,
+                uniqueCount: unique.length,
                 dupList: [...dupSet],
                 uniqueData: unique
             };
         }
 
-        let globalStockData = [];   // ข้อมูลที่ dedup แล้ว (ใช้แสดงจริง)
-        let modelChart=null, statusChart=null;
+        let globalStockData = [];
+        let modelChart = null, statusChart = null;
 
-        Chart.defaults.color='#a1a1aa';
-        Chart.defaults.borderColor='rgba(255,255,255,0.06)';
-        Chart.defaults.font.family='Kanit';
+        // Theme ของกราฟให้เข้าธีมดำ-แดง
+        Chart.defaults.color = '#a1a1aa';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        Chart.defaults.font.family = 'Kanit';
 
         document.addEventListener('DOMContentLoaded', fetchStockFromAppsScript);
 
-        async function fetchStockFromAppsScript(){
-            const loading=document.getElementById('loading-bar');
-            const syncIcon=document.getElementById('sync-icon');
-            loading.classList.remove('hidden'); syncIcon.classList.add('fa-spin');
-            document.getElementById('audit-panel').classList.add('hidden');
+        // ===== ดึงข้อมูลจาก Apps Script =====
+        async function fetchStockFromAppsScript() {
+            const loading = document.getElementById('loading-bar');
+            const syncIcon = document.getElementById('sync-icon');
+            const auditPanel = document.getElementById('audit-panel');
 
-            try{
+            loading.classList.remove('hidden');
+            syncIcon.classList.add('fa-spin');
+            auditPanel.classList.add('hidden');
+
+            try {
                 const res = await fetch(APPS_SCRIPT_URL);
                 const json = await res.json();
-                if (json.status !== 'success'){ alert('เกิดข้อผิดพลาด: '+json.message); return; }
 
-                console.log('[RAW] แถวที่ได้จาก Server:', json.data.length);
-                console.table(json.data);
+                console.log('[RAW] Response:', json);
 
-                const a = auditByVin(json.data);
-                console.log('[VIN AUDIT]', a);
+                // ✅ ตรงกับ Apps Script ใหม่: json.items (ไม่ใช่ json.data)
+                if (json.status === 'success' && Array.isArray(json.items)) {
+                    console.log('[Server] totalRows:', json.totalRows);
+                    console.table(json.items);
 
-                // ✅ เลือกวิธีนับ: เปลี่ยนบรรทัดถัดไปเป็น a.withVinCount / a.uniqueData ถ้าอยากนับแบบ "มี VIN" (ไม่สนซ้ำ)
-                globalStockData = a.uniqueData;
-                const officialTotal = a.uniqueCount;
+                    const a = auditByVin(json.items);
+                    console.log('[VIN AUDIT]', a);
 
-                // แสดง Panel
-                document.getElementById('audit-rows').textContent   = a.rows;
-                document.getElementById('audit-empty').textContent  = a.emptyCount;
-                document.getElementById('audit-dup').textContent    = a.dupList.length;
-                document.getElementById('audit-final').textContent  = officialTotal;
+                    // ✅ ใช้ข้อมูล dedup แล้ว (VIN ไม่ซ้ำ) เป็นข้อมูลหลัก
+                    globalStockData = a.uniqueData;
 
-                let detail = `สรุป: แถวทั้งหมด ${a.rows} → มี VIN ${a.withVinCount} → VIN ไม่ซ้ำ ${a.uniqueCount} คัน`;
-                if (a.emptyCount>0) detail += ` | ⚠️ ${a.emptyCount} แถวไม่มี VIN (นับไม่เข้า)`;
-                if (a.dupList.length>0) detail += ` | 🔁 VIN ซ้ำ: ${a.dupList.join(', ')}`;
-                if (officialTotal !== a.rows) detail += ` → นี่คือเหตุผลที่ ${a.rows} กลายเป็น ${officialTotal}`;
-                document.getElementById('audit-detail').textContent = detail;
-                document.getElementById('audit-panel').classList.remove('hidden');
+                    // แสดง Audit Panel
+                    document.getElementById('audit-rows').textContent = a.rows;
+                    document.getElementById('audit-empty').textContent = a.emptyCount;
+                    document.getElementById('audit-dup').textContent = a.dupList.length;
+                    document.getElementById('audit-final').textContent = a.uniqueCount;
 
-                initModelOptions(globalStockData);
-                renderDashboard(globalStockData);
-                document.getElementById('last-sync').textContent = 'อัปเดตล่าสุด: '+new Date().toLocaleTimeString('th-TH',{timeZone:THAI_TZ,hour12:false})+' น.';
-            }catch(err){
+                    let detail = `สรุป: แถวทั้งหมด ${a.rows} → มี VIN ${a.withVinCount} → VIN ไม่ซ้ำ ${a.uniqueCount} คัน`;
+                    if (a.emptyCount > 0) detail += ` | ⚠️ ${a.emptyCount} แถวไม่มี VIN (นับไม่เข้า)`;
+                    if (a.dupList.length > 0) detail += ` | 🔁 VIN ซ้ำ: ${a.dupList.join(', ')}`;
+                    if (a.uniqueCount !== a.rows) detail += ` → นี่คือเหตุผลที่ ${a.rows} กลายเป็น ${a.uniqueCount}`;
+                    document.getElementById('audit-detail').textContent = detail;
+                    auditPanel.classList.remove('hidden');
+
+                    initModelOptions(globalStockData);
+                    renderDashboard(globalStockData);
+
+                    document.getElementById('last-sync').textContent =
+                        'อัปเดตล่าสุด: ' + new Date().toLocaleTimeString('th-TH', { timeZone: THAI_TZ, hour12: false }) + ' น.';
+                } else {
+                    alert('เกิดข้อผิดพลาดในการดึงข้อมูล: ' + (json.message || 'รูปแบบข้อมูลไม่ถูกต้อง'));
+                }
+            } catch (err) {
                 console.error('Fetch Error:', err);
-                alert('ไม่สามารถเชื่อมต่อ Apps Script ได้');
-            }finally{
-                loading.classList.add('hidden'); syncIcon.classList.remove('fa-spin');
+                alert('ไม่สามารถเชื่อมต่อ Apps Script ได้ กรุณาตรวจสอบ URL หรือการตั้งค่า Deploy');
+            } finally {
+                loading.classList.add('hidden');
+                syncIcon.classList.remove('fa-spin');
             }
         }
 
-        function initModelOptions(data){
-            const select=document.getElementById('filter-model');
-            const models=[...new Set(data.map(d=>(d.modelRaw||'').split('(')[0].trim()))];
-            select.innerHTML='<option value="ALL">ทุกลำดับรุ่น (Models)</option>';
-            models.forEach(m=>{ if(m){ const o=document.createElement('option'); o.value=m; o.textContent=m; select.appendChild(o);} });
-        }
-
-        function applyFilters(){
-            const s=document.getElementById('search-input').value.toLowerCase();
-            const m=document.getElementById('filter-model').value;
-            const st=document.getElementById('filter-status').value;
-            const f=globalStockData.filter(d=>{
-                const ms=(d.vin||'').toLowerCase().includes(s)||(d.modelRaw||'').toLowerCase().includes(s)||(d.color||'').toLowerCase().includes(s);
-                const mm=(m==='ALL')||(d.modelRaw||'').startsWith(m);
-                let mst=true;
-                if(st==='ยังไม่มีจอง') mst=(d.status||'').includes('ยังไม่มีจอง');
-                else if(st==='ไฟแนนซ์') mst=(d.status||'').includes('ไฟแนนซ์')||(d.status||'').includes('รอเซ็น');
-                else if(st==='ส่งมอบแล้ว') mst=(d.status||'').includes('ส่งมอบแล้ว');
-                return ms&&mm&&mst;
+        // ===== ตัวเลือก Filter รุ่น =====
+        function initModelOptions(data) {
+            const select = document.getElementById('filter-model');
+            const models = [...new Set(data.map(d => (d.model || '').split('(')[0].trim()))];
+            select.innerHTML = '<option value="ALL">ทุกลำดับรุ่น (Models)</option>';
+            models.forEach(m => {
+                if (m) {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    select.appendChild(opt);
+                }
             });
-            renderDashboard(f);
         }
 
-        function renderDashboard(data){
+        // ===== Apply Filters =====
+        function applyFilters() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const model = document.getElementById('filter-model').value;
+            const status = document.getElementById('filter-status').value;
+
+            const filtered = globalStockData.filter(d => {
+                const matchSearch =
+                    (d.vin || '').toLowerCase().includes(search) ||
+                    (d.model || '').toLowerCase().includes(search) ||
+                    (d.color || '').toLowerCase().includes(search);
+                const matchModel = (model === 'ALL') || (d.model || '').startsWith(model);
+                let matchStatus = true;
+                if (status === 'ยังไม่มีจอง') matchStatus = (d.status || '').includes('ยังไม่มีจอง');
+                else if (status === 'ไฟแนนซ์') matchStatus = (d.status || '').includes('ไฟแนนซ์') || (d.status || '').includes('รอเซ็น');
+                else if (status === 'ส่งมอบแล้ว') matchStatus = (d.status || '').includes('ส่งมอบแล้ว');
+                return matchSearch && matchModel && matchStatus;
+            });
+
+            renderDashboard(filtered);
+        }
+
+        // ===== Render Dashboard =====
+        function renderDashboard(data) {
             document.getElementById('kpi-total').textContent = data.length;
-            document.getElementById('kpi-available').textContent = data.filter(d=>(d.status||'').includes('ยังไม่มีจอง')).length;
-            document.getElementById('kpi-reserved').textContent = data.filter(d=>(d.status||'').includes('ไฟแนนซ์')||(d.status||'').includes('รอเซ็น')).length;
-            document.getElementById('kpi-aging').textContent = data.filter(d=>getDaysInStock(d)>300).length;
-            renderCharts(data); renderTable(data);
+            document.getElementById('kpi-available').textContent = data.filter(d => (d.status || '').includes('ยังไม่มีจอง')).length;
+            document.getElementById('kpi-reserved').textContent = data.filter(d => (d.status || '').includes('ไฟแนนซ์') || (d.status || '').includes('รอเซ็น')).length;
+            document.getElementById('kpi-aging').textContent = data.filter(d => getDaysInStock(d) > 300).length;
+
+            renderCharts(data);
+            renderTable(data);
         }
 
-        function renderCharts(data){
-            const map={}; data.forEach(d=>{const n=(d.modelRaw||'').split('(')[0].trim(); map[n]=(map[n]||0)+1;});
-            if(modelChart) modelChart.destroy();
-            modelChart=new Chart(document.getElementById('chart-models'),{
-                type:'bar',
-                data:{labels:Object.keys(map),datasets:[{label:'จำนวน (คัน)',data:Object.values(map),backgroundColor:'#dc2626',borderRadius:6}]},
-                options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+        // ===== Charts =====
+        function renderCharts(data) {
+            // Bar Chart: จำนวนรถแยกตามรุ่น
+            const modelMap = {};
+            data.forEach(d => {
+                const name = (d.model || '').split('(')[0].trim();
+                modelMap[name] = (modelMap[name] || 0) + 1;
             });
-            let av=0,rs=0,dl=0;
-            data.forEach(d=>{ if((d.status||'').includes('ยังไม่มีจอง')) av++; else if((d.status||'').includes('ส่งมอบแล้ว')) dl++; else rs++; });
-            if(statusChart) statusChart.destroy();
-            statusChart=new Chart(document.getElementById('chart-status'),{
-                type:'doughnut',
-                data:{labels:['ยังไม่มีจอง','จอง/รอผล','ส่งมอบแล้ว'],datasets:[{data:[av,rs,dl],backgroundColor:['#10b981','#f59e0b','#3f3f46'],borderColor:'#09090b',borderWidth:2}]},
-                options:{responsive:true,maintainAspectRatio:false,cutout:'70%'}
+
+            if (modelChart) modelChart.destroy();
+            modelChart = new Chart(document.getElementById('chart-models'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(modelMap),
+                    datasets: [{
+                        label: 'จำนวน (คัน)',
+                        data: Object.values(modelMap),
+                        backgroundColor: '#dc2626',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Doughnut Chart: สัดส่วนสถานะ
+            let avail = 0, res = 0, del = 0;
+            data.forEach(d => {
+                const st = d.status || '';
+                if (st.includes('ยังไม่มีจอง')) avail++;
+                else if (st.includes('ส่งมอบแล้ว')) del++;
+                else res++;
+            });
+
+            if (statusChart) statusChart.destroy();
+            statusChart = new Chart(document.getElementById('chart-status'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['ยังไม่มีจอง', 'จอง/รอผล', 'ส่งมอบแล้ว'],
+                    datasets: [{
+                        data: [avail, res, del],
+                        backgroundColor: ['#10b981', '#f59e0b', '#3f3f46'],
+                        borderColor: '#09090b',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%'
+                }
             });
         }
 
-        function renderTable(data){
-            const tbody=document.getElementById('stock-table-body');
-            document.getElementById('table-count').textContent=`${data.length} รายการ`;
-            tbody.innerHTML='';
-            data.forEach((d,i)=>{
-                const days=getDaysInStock(d);
-                const st=d.status||'';
+        // ===== Table =====
+        function renderTable(data) {
+            const tbody = document.getElementById('stock-table-body');
+            document.getElementById('table-count').textContent = `${data.length} รายการ`;
+            tbody.innerHTML = '';
+
+            data.forEach((d, i) => {
+                const days = getDaysInStock(d);
+                const st = d.status || '';
+
                 let badge = st.includes('ยังไม่มีจอง')
                     ? `<span class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ยังไม่มีจอง</span>`
                     : st.includes('ส่งมอบแล้ว')
                     ? `<span class="px-2 py-0.5 text-xs rounded bg-zinc-700 text-zinc-300">ส่งมอบแล้ว</span>`
                     : `<span class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">${st}</span>`;
-                let daysBadge = days>1000
+
+                let daysBadge = days > 1000
                     ? `<span class="px-2 py-0.5 text-xs font-bold rounded bg-red-500/20 text-red-400 border border-red-500/30">${days} วัน ⚠️</span>`
                     : `<span class="text-zinc-300">${days} วัน</span>`;
-                const tr=document.createElement('tr');
-                tr.className='hover:bg-zinc-800/40 transition-colors';
-                tr.innerHTML=`
-                    <td class="px-4 py-3 text-center text-xs text-zinc-500 font-mono">${i+1}</td>
-                    <td class="px-4 py-3 font-mono text-xs font-medium text-zinc-200">${d.vin}</td>
-                    <td class="px-4 py-3 font-bold text-white">${d.modelRaw}</td>
-                    <td class="px-4 py-3 text-center"><span class="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-xs">${d.trim}</span></td>
-                    <td class="px-4 py-3 text-center text-xs">${d.color}</td>
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-zinc-800/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-center text-xs text-zinc-500 font-mono">${i + 1}</td>
+                    <td class="px-4 py-3 font-mono text-xs font-medium text-zinc-200">${d.vin || '-'}</td>
+                    <td class="px-4 py-3 font-bold text-white">${d.model || '-'}</td>
+                    <td class="px-4 py-3 text-center"><span class="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-xs">${d.trim || '-'}</span></td>
+                    <td class="px-4 py-3 text-center text-xs">${d.color || '-'}</td>
                     <td class="px-4 py-3 text-center">${daysBadge}</td>
                     <td class="px-4 py-3 text-center">${badge}</td>
-                    <td class="px-4 py-3 text-xs text-zinc-400">${d.note||''} ${d.remark||''}</td>`;
+                    <td class="px-4 py-3 text-xs text-zinc-400">${d.note || ''}</td>
+                `;
                 tbody.appendChild(tr);
             });
         }
