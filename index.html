@@ -140,7 +140,7 @@
                     <input type="text" id="search-input" placeholder="ค้นหา VIN, รุ่น, สี, หมายเหตุ..." oninput="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl pl-9 pr-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition placeholder:text-slate-400"></div>
                 <div class="sm:col-span-4"><select id="filter-model" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition cursor-pointer"><option value="ALL">ทุกรุ่นรถ (All Models)</option></select></div>
                 <!-- 🔧 FIX: value เป็นรหัสกลาง ตรงกับ quickFilter() ทุกปุ่ม -->
-                <div class="sm:col-span-3"><select id="filter-status" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition cursor-pointer"><option value="ALL">ทุกสถานะการขาย</option><option value="AVAILABLE">🟢 ยังไม่จอง (พร้อมขาย)</option><option value="RESERVED">🟡 จอง/รอผล</option><option value="DELIVERED">⚪ ส่งมอบแล้ว</option><option value="AGING">🔴 จอดนาน >300</option></select></div>
+                <div class="sm:col-span-3"><select id="filter-status" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition cursor-pointer"><option value="ALL">ทุกสถานะการขาย</option><option value="AVAILABLE">🟢 ยังไม่จอง (พร้อมขาย)</option><option value="RESERVED">🟡 จอง/รอผล</option><option value="DELIVERED">⚪ รอส่งมอบ</option><option value="AGING">🔴 จอดนาน >300</option></select></div>
             </div>
         </div>
         <div class="overflow-x-auto">
@@ -302,7 +302,7 @@
         let avail=0,res=0,del=0,unk=0;
         data.forEach(d=>{ const g=getStatusGroup(d);
             if(g==='AVAILABLE')avail++; else if(g==='RESERVED')res++; else if(g==='DELIVERED')del++; else unk++; });
-        const labels=['ยังไม่จอง','จอง/รอผล','ส่งมอบแล้ว'], vals=[avail,res,del], colors=['#10b981','#f59e0b','#94a3b8'];
+        const labels=['ยังไม่จอง','จอง/รอผล','รอส่งมอบ'], vals=[avail,res,del], colors=['#10b981','#f59e0b','#94a3b8'];
         if(unk>0){ labels.push('ไม่ระบุสถานะ'); vals.push(unk); colors.push('#cbd5e1'); }
         if(statusChart) statusChart.destroy();
         statusChart=new Chart(document.getElementById('chart-status'),{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderColor:'#fff',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:16,font:{size:12}}}}}});
