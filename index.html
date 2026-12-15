@@ -269,7 +269,7 @@
         modelChart=new Chart(document.getElementById('chart-models'),{type:'bar',data:{labels:Object.keys(mm),datasets:[{label:'จำนวน (คัน)',data:Object.values(mm),backgroundColor:'#e11d48',hoverBackgroundColor:'#be123c',borderRadius:8,barPercentage:0.6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false},ticks:{maxRotation:45,minRotation:0}}}}});
         let avail=0,res=0,del=0; data.forEach(d=>{ const s=d.status||''; if(s.includes('ยังไม่มีจอง'))avail++; else if(s.includes('ส่งมอบแล้ว'))del++; else res++; });
         if(statusChart) statusChart.destroy();
-        statusChart=new Chart(document.getElementById('chart-status'),{type:'doughnut',data:{labels:['พร้อมขาย','จอง/รอผล','ส่งมอบแล้ว'],datasets:[{data:[avail,res,del],backgroundColor:['#10b981','#f59e0b','#94a3b8'],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:16,font:{size:12}}}}}});
+        statusChart=new Chart(document.getElementById('chart-status'),{type:'doughnut',data:{labels:['ยังไม่จอง','จอง/รอผล','ส่งมอบแล้ว'],datasets:[{data:[avail,res,del],backgroundColor:['#10b981','#f59e0b','#94a3b8'],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:16,font:{size:12}}}}}});
     }
 
     function renderTable(data){
